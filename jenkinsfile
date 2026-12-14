@@ -1,5 +1,8 @@
 pipeline {
     agent any
+triggers{
+githubPush()
+}
 
     stages {
         stage('Checkout Source Code') {
@@ -11,8 +14,8 @@ pipeline {
 
         stage('Build & Execute Script') {
             steps {
-                echo 'Running first.py...'
-                bat 'python first.py'
+                echo 'Running test.py...'
+                bat 'C:/Users/ganav/AppData/Local/Programs/Python/Python313/python.exe test.py'
             }
         }
 
